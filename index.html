@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Garuka Maduhansa — Portfolio</title>
 
+  <!-- Custom Browser Tab Icon (Favicon) -->
   <link
     rel="icon"
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111115'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23ff5a1f' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-weight='800' font-size='26'%3EGM%3C/text%3E%3C/svg%3E"
   />
 
+  <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -25,7 +27,15 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  
+  <!-- Smooth Background Animating Mesh Layer -->
+  <div class="mesh-bg" aria-hidden="true">
+    <span class="mesh-orb orb-1"></span>
+    <span class="mesh-orb orb-2"></span>
+    <span class="mesh-orb orb-3"></span>
+    <div class="mesh-grid"></div>
+  </div>
+
+  <!-- Top Navigation -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand-logo">
@@ -43,10 +53,10 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="cv.pdf" download="cv.pdf" class="btn btn-sm btn-primary">
-          <i class="fa-solid fa-file-arrow-down"></i> Download CV
-        </a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+        <button type="button" class="btn btn-sm btn-primary open-cv-btn nav-cv-btn">
+          <i class="fa-solid fa-file-pdf"></i> <span>Download CV</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
@@ -54,7 +64,7 @@
   </header>
 
   <main id="top">
-
+    <!-- Hero Section -->
     <section class="hero section">
       <div class="container hero-grid">
         <div class="hero-content">
@@ -78,9 +88,9 @@
             <a href="#projects" class="btn btn-primary">
               Explore Projects <i class="fa-solid fa-arrow-right"></i>
             </a>
-            <a href="cv.pdf" download="cv.pdf" class="btn btn-outline">
-              <i class="fa-solid fa-download"></i> CV (cv.pdf)
-            </a>
+            <button type="button" class="btn btn-outline open-cv-btn">
+              <i class="fa-solid fa-eye"></i> Preview CV (cv.pdf)
+            </button>
             <a
               href="https://www.linkedin.com/in/garuka-maduhansa-5312bb456/"
               target="_blank"
@@ -117,23 +127,26 @@
           </div>
         </div>
 
+        <!-- Portrait with Smoothly Rotating Orange Wave Layers & Rounded Organic Frame -->
         <div class="hero-visual">
-          <div class="portrait-frame">
-            <img
-              src="Gemini_Generated_Image_wyg7d3wyg7d3wyg7.jpeg"
-              alt="Garuka Maduhansa Portrait"
-              class="portrait-img"
-            />
-            <div class="portrait-badge">
-              <span class="badge-num">9+</span>
-              <span class="badge-label">Years in Graphic Design</span>
+          <div class="portrait-wave-wrapper">
+            <span class="wave-layer wave-layer-1" aria-hidden="true"></span>
+            <span class="wave-layer wave-layer-2" aria-hidden="true"></span>
+            <span class="wave-layer wave-layer-3" aria-hidden="true"></span>
+
+            <div class="portrait-frame">
+              <img
+                src="Gemini_Generated_Image_wyg7d3wyg7d3wyg7.jpeg"
+                alt="Garuka Maduhansa Portrait"
+                class="portrait-img"
+              />
             </div>
           </div>
         </div>
       </div>
     </section>
 
-
+    <!-- 01 / About Me -->
     <section id="about" class="section about-section">
       <div class="container">
         <div class="section-header">
@@ -217,6 +230,8 @@
         </div>
       </div>
     </section>
+
+    <!-- 02 / Learning Journey -->
     <section id="journey" class="section">
       <div class="container">
         <div class="section-header">
@@ -269,7 +284,7 @@
       </div>
     </section>
 
-
+    <!-- 03 / Experience -->
     <section id="experience" class="section alt-surface">
       <div class="container">
         <div class="section-header">
@@ -331,6 +346,7 @@
       </div>
     </section>
 
+    <!-- 04 / Skills & Tools -->
     <section id="skills" class="section">
       <div class="container">
         <div class="section-header">
@@ -383,6 +399,7 @@
       </div>
     </section>
 
+    <!-- 05 / Selected Projects -->
     <section id="projects" class="section alt-surface">
       <div class="container">
         <div class="section-header">
@@ -391,7 +408,7 @@
         </div>
 
         <div class="projects-grid">
-
+          <!-- 1. MaintenX -->
           <article class="project-card">
             <div class="project-banner-wrap">
               <img src="maintenx.png" alt="MaintenX Project Screenshot Banner" class="project-banner" />
@@ -436,7 +453,7 @@
             </div>
           </article>
 
-
+          <!-- 2. Prime Pixel -->
           <article class="project-card">
             <div class="project-banner-wrap">
               <img src="primepixel.png" alt="Prime Pixel Project Screenshot Banner" class="project-banner" />
@@ -481,7 +498,7 @@
             </div>
           </article>
 
-
+          <!-- 3. QR & Barcode Generator -->
           <article class="project-card">
             <div class="project-banner-wrap">
               <img src="codegenarator.png" alt="QR and Barcode Generator Screenshot Banner" class="project-banner" />
@@ -529,7 +546,7 @@
       </div>
     </section>
 
-
+    <!-- 06 / CV & Contact -->
     <section id="contact" class="section contact-section">
       <div class="container">
         <div class="contact-card">
@@ -538,13 +555,13 @@
             <h2>LET'S BUILD SOMETHING IMPACTFUL</h2>
             <p>
               Open to opportunities, collaborations, and projects in web development, UI/UX &amp;
-              graphic design, software systems, and creative technology. Download my CV or connect
-              on LinkedIn and GitHub.
+              graphic design, software systems, and creative technology. Preview or download my CV,
+              or connect on LinkedIn and GitHub.
             </p>
             <div class="contact-actions">
-              <a href="cv.pdf" download="cv.pdf" class="btn btn-primary">
-                <i class="fa-solid fa-file-pdf"></i> Download CV (cv.pdf)
-              </a>
+              <button type="button" class="btn btn-primary open-cv-btn">
+                <i class="fa-solid fa-file-pdf"></i> View / Download CV (cv.pdf)
+              </button>
               <a
                 href="https://www.linkedin.com/in/garuka-maduhansa-5312bb456/"
                 target="_blank"
@@ -599,13 +616,52 @@
     </section>
   </main>
 
+  <!-- CV Viewer & Confirmation Modal -->
+  <div class="cv-modal" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle" aria-hidden="true">
+    <div class="cv-modal-backdrop" id="cvModalBackdrop"></div>
+    <div class="cv-modal-box">
+      <div class="cv-modal-header">
+        <div>
+          <span class="cv-modal-tag">CURRICULUM VITAE</span>
+          <h3 id="cvModalTitle">Garuka Maduhansa — CV Preview (cv.pdf)</h3>
+        </div>
+        <div class="cv-modal-actions">
+          <button type="button" class="btn btn-sm btn-primary" id="confirmCvDownloadBtn">
+            <i class="fa-solid fa-download"></i> Download CV
+          </button>
+          <button type="button" class="cv-close-btn" id="closeCvModalBtn" aria-label="Close CV Viewer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
 
+      <div class="cv-confirm-bar" id="cvConfirmBar" hidden>
+        <span>Do you want to download <strong>cv.pdf</strong> to your device?</span>
+        <div class="cv-confirm-btns">
+          <button type="button" class="btn btn-sm btn-primary" id="proceedDownloadBtn">
+            Yes, Download
+          </button>
+          <button type="button" class="btn btn-sm btn-outline" id="cancelDownloadBtn">
+            Cancel
+          </button>
+        </div>
+      </div>
+
+      <div class="cv-status-msg" id="cvStatusMsg" role="status"></div>
+
+      <div class="cv-viewer-frame">
+        <iframe id="cvIframe" src="" title="CV PDF Viewer"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clean Copyright Footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <p>&copy; <span id="year">2026</span> Garuka Maduhansa. All rights reserved.</p>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="data.js"></script>
 </body>
 </html>
