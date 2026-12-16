@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Mobile menu toggle
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
   if (menuToggle && navLinks) {
@@ -11,13 +10,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 2. Auto-update copyright year
   const yearEl = document.getElementById("year");
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // 3. Project banner fallback when image file is not added yet
   document.querySelectorAll(".project-banner").forEach((img) => {
     img.addEventListener("error", () => {
       img.style.display = "none";
@@ -27,7 +24,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 4. CV Viewer Modal + Download Confirmation
   const cvFileName = "cv.pdf";
   const cvModal = document.getElementById("cvModal");
   const cvModalBackdrop = document.getElementById("cvModalBackdrop");
@@ -103,7 +99,6 @@ document.addEventListener("DOMContentLoaded", () => {
         setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
         if (cvStatusMsg) cvStatusMsg.textContent = "Downloading cv.pdf...";
       } catch (err) {
-        // Direct link fallback (helps when opened via file:// or local preview)
         const directLink = document.createElement("a");
         directLink.href = cvFileName;
         directLink.download = cvFileName;
