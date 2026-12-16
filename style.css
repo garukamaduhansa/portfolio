@@ -53,7 +53,7 @@ a {
 }
 
 .section {
-  padding: 88px 0;
+  padding: clamp(60px, 8vw, 92px) 0;
   position: relative;
   z-index: 2;
 }
@@ -64,7 +64,6 @@ a {
   border-bottom: 1px solid var(--border);
 }
 
-/* Smooth Background Animating Mesh */
 .mesh-bg {
   position: fixed;
   inset: 0;
@@ -139,7 +138,6 @@ a {
   100% { transform: translate(48px, 48px); }
 }
 
-/* Navbar */
 .navbar {
   position: sticky;
   top: 0;
@@ -164,6 +162,7 @@ a {
   font-weight: 800;
   letter-spacing: 0.06em;
   font-size: 0.92rem;
+  white-space: nowrap;
 }
 
 .brand-mark {
@@ -176,6 +175,7 @@ a {
   color: #ffffff;
   font-weight: 800;
   font-size: 0.85rem;
+  flex-shrink: 0;
 }
 
 .nav-links {
@@ -195,6 +195,7 @@ a {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .menu-toggle {
@@ -209,7 +210,6 @@ a {
   font-size: 1rem;
 }
 
-/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -223,6 +223,7 @@ a {
   cursor: pointer;
   border: 1px solid transparent;
   font-family: inherit;
+  white-space: nowrap;
 }
 
 .btn-sm {
@@ -269,16 +270,15 @@ a {
   transform: translateY(-2px);
 }
 
-/* Hero */
 .hero {
-  padding-top: 64px;
-  padding-bottom: 84px;
+  padding-top: clamp(44px, 6vw, 72px);
+  padding-bottom: clamp(56px, 7vw, 88px);
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: 1.25fr 0.75fr;
-  gap: 48px;
+  gap: clamp(28px, 4vw, 48px);
   align-items: center;
 }
 
@@ -294,6 +294,9 @@ a {
   font-size: 0.82rem;
   font-weight: 600;
   margin-bottom: 18px;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.4;
 }
 
 .status-pill .dot {
@@ -301,11 +304,12 @@ a {
   height: 8px;
   border-radius: 50%;
   background: var(--accent);
+  flex-shrink: 0;
 }
 
 .hero-title {
   font-family: "Bebas Neue", sans-serif;
-  font-size: clamp(3.6rem, 8vw, 6.2rem);
+  font-size: clamp(3.4rem, 7.5vw, 6.2rem);
   line-height: 0.95;
   letter-spacing: 0.02em;
   margin-bottom: 20px;
@@ -317,7 +321,7 @@ a {
 
 .hero-subtitle {
   color: var(--text-secondary);
-  font-size: 1.02rem;
+  font-size: clamp(0.95rem, 1.3vw, 1.04rem);
   max-width: 650px;
   margin-bottom: 26px;
 }
@@ -353,18 +357,17 @@ a {
   color: var(--text-secondary);
 }
 
-/* Portrait Frame + Smoothly Rotating Orange Wave Layers + Organic Round Shape */
 .hero-visual {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 26px;
+  padding: 24px;
 }
 
 .portrait-wave-wrapper {
   position: relative;
   width: 100%;
-  max-width: 350px;
+  max-width: clamp(240px, 32vw, 350px);
   aspect-ratio: 1 / 1;
   display: flex;
   justify-content: center;
@@ -377,7 +380,6 @@ a {
   will-change: transform, border-radius;
 }
 
-/* Outer soft wave layer */
 .wave-layer-1 {
   inset: -20px;
   border: 2px solid rgba(255, 90, 31, 0.42);
@@ -387,7 +389,6 @@ a {
   animation: waveRotateCW 16s linear infinite, waveMorphOne 9s ease-in-out infinite alternate;
 }
 
-/* Middle rich orange wave layer */
 .wave-layer-2 {
   inset: -11px;
   border: 2.5px solid rgba(255, 115, 36, 0.72);
@@ -398,7 +399,6 @@ a {
   animation: waveRotateCCW 12s linear infinite, waveMorphTwo 7.5s ease-in-out infinite alternate;
 }
 
-/* Inner glowing wave layer hugging the photo */
 .wave-layer-3 {
   inset: -4px;
   border: 2px solid rgba(255, 148, 77, 0.85);
@@ -408,7 +408,6 @@ a {
   animation: waveRotateCW 9s linear infinite;
 }
 
-/* Organic round-ish photo frame (not a strict circle, matches the wave layers) */
 .portrait-frame {
   position: relative;
   z-index: 1;
@@ -430,57 +429,31 @@ a {
 }
 
 @keyframes waveRotateCW {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 @keyframes waveRotateCCW {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
 }
 
 @keyframes waveMorphOne {
-  0% {
-    border-radius: 44% 56% 48% 52% / 53% 43% 57% 47%;
-  }
-  50% {
-    border-radius: 56% 44% 52% 48% / 44% 53% 47% 56%;
-  }
-  100% {
-    border-radius: 46% 54% 43% 57% / 55% 46% 54% 45%;
-  }
+  0% { border-radius: 44% 56% 48% 52% / 53% 43% 57% 47%; }
+  50% { border-radius: 56% 44% 52% 48% / 44% 53% 47% 56%; }
+  100% { border-radius: 46% 54% 43% 57% / 55% 46% 54% 45%; }
 }
 
 @keyframes waveMorphTwo {
-  0% {
-    border-radius: 54% 46% 43% 57% / 45% 55% 45% 55%;
-  }
-  50% {
-    border-radius: 43% 57% 54% 46% / 53% 44% 56% 47%;
-  }
-  100% {
-    border-radius: 52% 48% 46% 54% / 47% 53% 47% 53%;
-  }
+  0% { border-radius: 54% 46% 43% 57% / 45% 55% 45% 55%; }
+  50% { border-radius: 43% 57% 54% 46% / 53% 44% 56% 47%; }
+  100% { border-radius: 52% 48% 46% 54% / 47% 53% 47% 53%; }
 }
 
 @keyframes photoOrganicMorph {
-  0% {
-    border-radius: 49% 51% 52% 48% / 47% 52% 48% 53%;
-  }
-  50% {
-    border-radius: 52% 48% 48% 52% / 52% 47% 53% 48%;
-  }
-  100% {
-    border-radius: 48% 52% 51% 49% / 49% 50% 50% 51%;
-  }
+  0% { border-radius: 49% 51% 52% 48% / 47% 52% 48% 53%; }
+  50% { border-radius: 52% 48% 48% 52% / 52% 47% 53% 48%; }
+  100% { border-radius: 48% 52% 51% 49% / 49% 50% 50% 51%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -490,9 +463,8 @@ a {
   }
 }
 
-/* Section Headers */
 .section-header {
-  margin-bottom: 38px;
+  margin-bottom: 36px;
 }
 
 .section-tag {
@@ -511,12 +483,11 @@ a {
   line-height: 1.05;
 }
 
-/* Cards & Grids */
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 24px;
+  padding: clamp(18px, 2.5vw, 24px);
   transition: var(--transition);
 }
 
@@ -589,6 +560,7 @@ a {
   gap: 14px;
   font-size: 0.86rem;
   color: var(--text-secondary);
+  word-break: break-word;
 }
 
 .about-meta i {
@@ -634,7 +606,6 @@ a {
   color: var(--text-secondary);
 }
 
-/* Journey */
 .timeline-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -676,7 +647,6 @@ a {
   color: var(--text-primary);
 }
 
-/* Experience */
 .experience-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -706,7 +676,6 @@ a {
   border-radius: 999px;
 }
 
-/* Skills & Tools */
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -754,7 +723,6 @@ a {
   color: var(--accent);
 }
 
-/* Projects */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -880,7 +848,6 @@ a {
   color: var(--accent);
 }
 
-/* Contact */
 .contact-card {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -888,7 +855,7 @@ a {
   background: var(--bg-card);
   border: 1px solid rgba(255, 90, 31, 0.3);
   border-radius: var(--radius-lg);
-  padding: 36px;
+  padding: clamp(20px, 4vw, 36px);
 }
 
 .contact-copy h2 {
@@ -922,11 +889,17 @@ a {
   border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border);
+  min-width: 0;
+}
+
+.contact-item > div {
+  min-width: 0;
 }
 
 .contact-item i {
   color: var(--accent);
   font-size: 1.05rem;
+  flex-shrink: 0;
 }
 
 .contact-item small {
@@ -936,11 +909,12 @@ a {
 }
 
 .contact-item span {
+  display: block;
   font-size: 0.88rem;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
-/* CV Viewer Modal */
 .cv-modal {
   position: fixed;
   inset: 0;
@@ -948,7 +922,7 @@ a {
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 14px;
 }
 
 .cv-modal.open {
@@ -978,10 +952,11 @@ a {
 
 .cv-modal-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 16px 20px;
+  gap: 12px;
+  padding: 14px 18px;
   background: #17171f;
   border-bottom: 1px solid var(--border);
 }
@@ -994,13 +969,13 @@ a {
 }
 
 .cv-modal-header h3 {
-  font-size: 1.02rem;
+  font-size: clamp(0.92rem, 1.5vw, 1.05rem);
 }
 
 .cv-modal-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .cv-close-btn {
@@ -1027,7 +1002,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 20px;
+  padding: 12px 18px;
   background: rgba(255, 90, 31, 0.12);
   border-bottom: 1px solid rgba(255, 90, 31, 0.3);
   font-size: 0.88rem;
@@ -1043,13 +1018,13 @@ a {
 }
 
 .cv-status-msg {
-  padding: 0 20px;
+  padding: 0 18px;
   font-size: 0.83rem;
   color: #ff9c78;
 }
 
 .cv-status-msg:not(:empty) {
-  padding: 10px 20px;
+  padding: 10px 18px;
   background: rgba(255, 255, 255, 0.03);
   border-bottom: 1px solid var(--border);
 }
@@ -1065,7 +1040,6 @@ a {
   border: 0;
 }
 
-/* Footer */
 .footer {
   padding: 24px 0;
   border-top: 1px solid var(--border);
@@ -1080,18 +1054,28 @@ a {
   font-size: 0.86rem;
 }
 
-/* Responsive */
+@media (max-width: 1024px) {
+  .nav-links {
+    gap: 16px;
+    font-size: 0.85rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 960px) {
   .hero-grid,
   .about-grid,
   .timeline-grid,
-  .projects-grid,
   .contact-card {
     grid-template-columns: 1fr;
   }
 
   .hero-visual {
     order: -1;
+    padding: 18px;
   }
 }
 
@@ -1118,7 +1102,6 @@ a {
     gap: 6px;
   }
 
-  /* Compact Download CV button on mobile navbar */
   .nav-cv-btn.btn-sm {
     padding: 6px 10px;
     font-size: 0.74rem;
@@ -1138,8 +1121,15 @@ a {
     font-size: 0.9rem;
   }
 
-  .objective-interests-grid {
+  .objective-interests-grid,
+  .projects-grid,
+  .hero-highlights {
     grid-template-columns: 1fr;
+  }
+
+  .hero-cta-row .btn,
+  .contact-actions .btn {
+    width: 100%;
   }
 
   .nav-links {
@@ -1149,17 +1139,14 @@ a {
     left: 0;
     right: 0;
     flex-direction: column;
+    align-items: flex-start;
     background: var(--bg-main);
     border-bottom: 1px solid var(--border);
-    padding: 20px 4%;
-    gap: 16px;
+    padding: 18px 4%;
+    gap: 14px;
   }
 
   .nav-links.open {
     display: flex;
-  }
-
-  .hero-highlights {
-    grid-template-columns: 1fr;
   }
 }
